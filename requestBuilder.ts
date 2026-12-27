@@ -218,10 +218,10 @@ export class SimpleRequestBuilder implements RequestBuilder {
         }
         let mergedInit = {
             ...this.init,
-            method: this.methodValue,
+            method: this.methodValue ?? this.init?.method,
             headers: mergeHeaders(this.init?.headers, this.headers),
             signal: linkAbortSignals(this.init?.signal, this.abortSignal),
-            body: this.bodyValue,
+            body: this.bodyValue ?? this.init?.body,
         }
         return new HolRequest(this.urlBuilder.build(), mergedInit, this.metadata)
     }
